@@ -38,13 +38,15 @@ fqdn() {
   esac
 }
 find_id() { # type fqdn
-  cf GET "$API?type=$1&name=$2" | python3 -c 'import json,sys; r=json.load(sys.stdin); print(r[0]["id"] if r else "")'
+  local r; r=$(cf GET "$API?type=$1&name=$2")
+  printf '%s' "$r" | python3 -c 'import json,sys; r=json.load(sys.stdin); print(r[0]["id"] if r else "")'
 }
 
 cmd=${1:-}; shift || true
 case "$cmd" in
   list)
-    cf GET "$API?per_page=500" | python3 -c 'import json,sys
+    recs=$(cf GET "$API?per_page=500")
+    printf '%s' "$recs" | python3 -c 'import json,sys
 for r in sorted(json.load(sys.stdin), key=lambda r: (r["name"], r["type"])):
     print("%-6s %-40s %s%s" % (r["type"], r["name"], r["content"], "  [proxied]" if r.get("proxied") else ""))'
     ;;
