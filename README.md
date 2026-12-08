@@ -53,6 +53,9 @@ ApplicationName=<ИмяПриложения>  Customer=Antec Solutions  Environm
 
 - Своя регистрация приложения на каждый проект, только этот тенант (`AzureADMyOrg`).
 - `appRoleAssignmentRequired=true`, пользователей назначаем явно.
+- **Согласие администратора на весь тенант** для `openid profile email offline_access`
+  (oauth2PermissionGrant с `consentType=AllPrincipals`). Обычные пользователи в тенанте не могут
+  дать согласие сами и видят «Need admin approval». Пример: функция `register_app` в `house-ledger/deploy.sh`.
 - В **Redirect URIs** должны быть все адреса приложения:
   `https://<app>.ahokkonen.dev/.auth/login/aad/callback` и `https://<имя>.azurewebsites.net/...`.
 
